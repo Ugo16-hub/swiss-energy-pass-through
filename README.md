@@ -24,10 +24,10 @@ Running time: to be measured in the Nuvolos workspace.
 
 | Data | Source | Licence |
 |---|---|---|
-| Swiss consumer energy prices, monthly | Federal Statistical Office, asset 36970599 | to confirm |
-| Brent crude, daily | US EIA via FRED, DCOILBRENTEU | to confirm |
+| Swiss consumer energy prices, monthly | Federal Statistical Office, asset 37071054 | OPEN-BY: free use, the source must be cited |
+| Brent crude, daily | US EIA via FRED, DCOILBRENTEU | Public domain, citation requested |
 | Natural gas EU, monthly | IMF via FRED, PNGASEUUSDM | Copyright IMF: downloaded by the script, not stored here |
-| USD/CHF, daily | Federal Reserve Board via FRED, DEXSZUS | to confirm |
+| USD/CHF, daily | Federal Reserve Board via FRED, DEXSZUS | Public domain, citation requested |
 
 ## Presentation
 

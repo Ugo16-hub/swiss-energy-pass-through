@@ -14,7 +14,7 @@ RAW = Path(__file__).resolve().parents[1] / "data" / "raw"
 FRED = "https://fred.stlouisfed.org/graph/fredgraph.csv?id="
 
 SOURCES = {
-    "fso_energy_prices.xlsx": "https://dam-api.bfs.admin.ch/hub/api/dam/assets/36970599/master",
+    "fso_energy_prices.xlsx": "https://dam-api.bfs.admin.ch/hub/api/dam/assets/37071054/master",
     "brent_daily.csv": FRED + "DCOILBRENTEU",
     "gas_eu_monthly.csv": FRED + "PNGASEUUSDM",
     "usdchf_daily.csv": FRED + "DEXSZUS",
