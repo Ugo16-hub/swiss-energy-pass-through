@@ -1,7 +1,7 @@
 # Oil and gas price pass-through to Swiss heating prices
 
 Semester project, Advanced Data Analytics, HEC Lausanne, autumn 2026.
-Author: Firstname Lastname
+Author: Ugo Ortolini
 
 How fast and how fully do world oil and gas price shocks reach Swiss consumer prices for heating oil and gas, and do prices rise faster than they fall? The 2022 Ukraine and 2026 Iran shocks serve as stress tests.
 
