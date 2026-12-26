@@ -1,0 +1,17 @@
+__pycache__/
+.ipynb_checkpoints/
+.venv/
+.DS_Store
+.vscode/
+.claude/
+
+# LaTeX build files
+*.aux
+*.log
+*.out
+*.bbl
+*.blg
+*.synctex.gz
+
+# IMF copyright: fetched by code/01_get_data.py, not redistributed (Requirement 4.15)
+data/raw/gas_eu_monthly.csv

@@ -1,0 +1,8 @@
+pandas
+numpy
+openpyxl
+requests
+statsmodels
+scikit-learn
+matplotlib
+jupyter
