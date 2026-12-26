@@ -1,6 +1,6 @@
 """Functions used by more than one notebook.
 
-Written with Claude (Anthropic), asked for the rise/fall split and its lags.
+Written with Claude (Anthropic), asked for the rise/fall split, its lags and the test periods.
 """
 from pathlib import Path
 
@@ -11,6 +11,17 @@ RAW = ROOT / "data" / "raw"
 PROCESSED = ROOT / "data" / "processed"
 FIGURES = ROOT / "figures"
 SEED = 2026
+
+# Crisis windows of the walk-forward test. All remaining test months are "other months".
+CRISES = {"2022 shock": ("2022-03", "2023-02"), "2026 shock": ("2026-03", "2026-11")}
+
+
+def period_of(months):
+    """Label each month as '2022 shock', '2026 shock' or 'Other months'."""
+    label = pd.Series("Other months", index=months)
+    for name, (start, end) in CRISES.items():
+        label.loc[start:end] = name
+    return label
 
 
 def rise_fall_lags(price, n_lags):

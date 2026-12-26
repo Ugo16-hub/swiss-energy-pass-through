@@ -1,0 +1,39 @@
+fuel,use,last_lag,mse_relative_to_best
+Heating oil,explain,0,1.1795436718325403
+Heating oil,explain,1,1.0
+Heating oil,explain,2,1.0629744621006691
+Heating oil,explain,3,1.1390917834500691
+Heating oil,explain,4,1.1654133784780782
+Heating oil,explain,5,1.2498711286366382
+Heating oil,explain,6,1.1916696748029416
+Heating oil,forecast,1,1.0639052713950048
+Heating oil,forecast,2,1.0
+Heating oil,forecast,3,1.0350744649291854
+Heating oil,forecast,4,1.0573170265199057
+Heating oil,forecast,5,1.0878942680960935
+Heating oil,forecast,6,1.1119605262074677
+Gas,explain,0,1.0
+Gas,explain,1,1.0653610377936777
+Gas,explain,2,1.102767843077909
+Gas,explain,3,1.2758716257498617
+Gas,explain,4,1.4996449964681926
+Gas,explain,5,1.5369694660227842
+Gas,explain,6,1.5945208277219127
+Gas,explain,7,1.5816196247042749
+Gas,explain,8,1.6375867944682483
+Gas,explain,9,1.3030939958946737
+Gas,explain,10,1.1925086903386584
+Gas,explain,11,1.184392932644304
+Gas,explain,12,1.2732902107625172
+Gas,forecast,1,1.0
+Gas,forecast,2,1.0143018944083226
+Gas,forecast,3,1.055474448230675
+Gas,forecast,4,1.170680284848519
+Gas,forecast,5,1.2290477339894645
+Gas,forecast,6,1.2110876284735195
+Gas,forecast,7,1.1981202507746551
+Gas,forecast,8,1.1941917394342028
+Gas,forecast,9,1.165607513726199
+Gas,forecast,10,1.2380251130093471
+Gas,forecast,11,1.2367405278445203
+Gas,forecast,12,1.2985653356245321

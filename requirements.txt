@@ -6,3 +6,5 @@ statsmodels
 scikit-learn
 matplotlib
 jupyter
+joblib
+jinja2

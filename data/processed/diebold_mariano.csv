@@ -1,0 +1,11 @@
+fuel,model,against,statistic,p
+Heating oil,Regression,No change,-0.32111536797783524,0.7484633760797814
+Heating oil,Gradient boosting,No change,0.47377197081294886,0.6361871531935375
+Heating oil,Gaussian process,No change,-0.25900629391859054,0.7959008201344409
+Heating oil,Gradient boosting,Regression,1.3830813239532798,0.1682054645701389
+Heating oil,Gaussian process,Regression,0.37634745608156994,0.707063611846581
+Gas,Regression,No change,1.0471124896640664,0.29633071770936426
+Gas,Gradient boosting,No change,0.33170558475763645,0.7404642026234776
+Gas,Gaussian process,No change,0.9736338903956371,0.33143234290924395
+Gas,Gradient boosting,Regression,-1.0248211690850249,0.30670432664819414
+Gas,Gaussian process,Regression,-0.3759353193444376,0.7073695001601626

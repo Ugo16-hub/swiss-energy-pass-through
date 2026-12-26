@@ -1,0 +1,35 @@
+fuel,month,n_estimators,max_depth,learning_rate,kernel,lml RBF,lml Matern 3/2,lml Matern 5/2,fitted
+Heating oil,2010-06,40,1,0.1,RBF,-158.89432201985903,-158.9366150466388,-158.9366149321699,0.211**2 * DotProduct(sigma_0=0.001) + 0.14**2 * RBF(length_scale=0.59) + WhiteKernel(noise_level=0.758)
+Heating oil,2011-06,40,1,0.1,RBF,-174.79072129368924,-174.9482764316764,-174.9152812453994,0.207**2 * DotProduct(sigma_0=0.00207) + 0.215**2 * RBF(length_scale=0.656) + WhiteKernel(noise_level=0.743)
+Heating oil,2012-06,67,1,0.1,Matern 5/2,-192.01579441019777,-192.01578592817714,-191.93624967719637,"0.196**2 * DotProduct(sigma_0=0.001) + 0.155**2 * Matern(length_scale=0.541, nu=2.5) + WhiteKernel(noise_level=0.776)"
+Heating oil,2013-06,99,1,0.1,Matern 3/2,-208.67482336493933,-208.67482284038778,-208.67482423573904,"0.192**2 * DotProduct(sigma_0=0.001) + 0.001**2 * Matern(length_scale=0.174, nu=1.5) + WhiteKernel(noise_level=0.808)"
+Heating oil,2014-06,2,2,0.05,Matern 5/2,-225.2043511161998,-224.9050670058534,-224.8592391553726,"0.19**2 * DotProduct(sigma_0=0.001) + 0.222**2 * Matern(length_scale=0.604, nu=2.5) + WhiteKernel(noise_level=0.771)"
+Heating oil,2015-06,2,2,0.1,RBF,-240.28215943759074,-240.51704275873902,-240.45911749275507,0.191**2 * DotProduct(sigma_0=0.001) + 0.254**2 * RBF(length_scale=0.685) + WhiteKernel(noise_level=0.761)
+Heating oil,2016-06,3,2,0.1,RBF,-256.435197260243,-256.6884618824298,-256.62569856957754,0.189**2 * DotProduct(sigma_0=0.00152) + 0.236**2 * RBF(length_scale=0.704) + WhiteKernel(noise_level=0.77)
+Heating oil,2017-06,3,2,0.1,RBF,-274.2750970754648,-274.6001546993799,-274.4559951207163,0.182**2 * DotProduct(sigma_0=0.00114) + 0.221**2 * RBF(length_scale=0.753) + WhiteKernel(noise_level=0.793)
+Heating oil,2018-06,6,2,0.1,RBF,-289.9752966035617,-290.26737350085057,-290.19291935922195,0.185**2 * DotProduct(sigma_0=0.001) + 0.252**2 * RBF(length_scale=0.753) + WhiteKernel(noise_level=0.782)
+Heating oil,2019-06,11,2,0.1,RBF,-303.3307827284907,-303.73558259849005,-303.63291694077805,0.207**2 * DotProduct(sigma_0=0.001) + 0.289**2 * RBF(length_scale=0.839) + WhiteKernel(noise_level=0.754)
+Heating oil,2020-06,6,2,0.1,RBF,-321.99677784589,-321.99692318075427,-321.9967822917813,0.187**2 * DotProduct(sigma_0=0.001) + 0.001**2 * RBF(length_scale=0.1) + WhiteKernel(noise_level=0.825)
+Heating oil,2021-06,9,2,0.1,Matern 5/2,-338.1153049542792,-338.1153169120049,-338.115220389125,"0.186**2 * DotProduct(sigma_0=0.001) + 0.0181**2 * Matern(length_scale=0.103, nu=2.5) + WhiteKernel(noise_level=0.825)"
+Heating oil,2022-06,45,1,0.1,RBF,-352.0075193385547,-352.0413864315193,-352.04138702442634,0.205**2 * DotProduct(sigma_0=0.001) + 0.263**2 * RBF(length_scale=0.96) + WhiteKernel(noise_level=0.774)
+Heating oil,2023-06,36,1,0.1,Matern 5/2,-371.91206787129846,-371.91211497631946,-371.911850484694,"0.17**2 * DotProduct(sigma_0=0.001) + 0.0588**2 * Matern(length_scale=0.1, nu=2.5) + WhiteKernel(noise_level=0.836)"
+Heating oil,2024-06,25,1,0.1,RBF,-388.89063112417364,-388.96294822235706,-388.94961634456104,0.167**2 * DotProduct(sigma_0=0.001) + 0.287**2 * RBF(length_scale=0.116) + WhiteKernel(noise_level=0.764)
+Heating oil,2025-06,42,1,0.1,RBF,-405.4769508202954,-405.6648994388443,-405.66488428294736,0.167**2 * DotProduct(sigma_0=0.00686) + 0.293**2 * RBF(length_scale=0.113) + WhiteKernel(noise_level=0.763)
+Heating oil,2026-06,39,1,0.1,Matern 5/2,-424.27439106439465,-424.20519534981395,-424.19418370050676,"0.155**2 * DotProduct(sigma_0=0.00537) + 0.25**2 * Matern(length_scale=0.1, nu=2.5) + WhiteKernel(noise_level=0.802)"
+Gas,2010-06,197,1,0.1,RBF,-168.4610803046527,-168.54260650350818,-169.23893540013017,0.111**2 * DotProduct(sigma_0=0.001) + 0.224**2 * RBF(length_scale=0.114) + WhiteKernel(noise_level=0.914)
+Gas,2011-06,98,2,0.1,RBF,-185.47225294023167,-185.56456951843342,-185.52528604394288,0.103**2 * DotProduct(sigma_0=0.00113) + 0.231**2 * RBF(length_scale=0.113) + WhiteKernel(noise_level=0.916)
+Gas,2012-06,62,2,0.1,RBF,-201.94939707751934,-202.0476445750461,-202.0076457669736,0.113**2 * DotProduct(sigma_0=0.001) + 0.238**2 * RBF(length_scale=0.104) + WhiteKernel(noise_level=0.908)
+Gas,2013-06,11,2,0.1,RBF,-218.7208995537157,-218.83467699207662,-218.78776902780868,0.112**2 * DotProduct(sigma_0=0.001) + 0.228**2 * RBF(length_scale=0.113) + WhiteKernel(noise_level=0.912)
+Gas,2014-06,11,2,0.1,RBF,-235.1494622024492,-235.28405963027342,-235.23569223837777,0.109**2 * DotProduct(sigma_0=0.00223) + 0.244**2 * RBF(length_scale=0.1) + WhiteKernel(noise_level=0.903)
+Gas,2015-06,5,2,0.1,RBF,-252.51375624266808,-252.5909890325396,-253.7135986405052,0.11**2 * DotProduct(sigma_0=0.001) + 0.216**2 * RBF(length_scale=0.1) + WhiteKernel(noise_level=0.918)
+Gas,2016-06,6,2,0.1,RBF,-268.96720767242596,-269.08873150731085,-269.04672579965336,0.111**2 * DotProduct(sigma_0=0.00194) + 0.221**2 * RBF(length_scale=0.1) + WhiteKernel(noise_level=0.913)
+Gas,2017-06,5,2,0.1,RBF,-285.95872487592,-286.07684844569553,-286.0268299610492,0.106**2 * DotProduct(sigma_0=0.0011) + 0.208**2 * RBF(length_scale=0.119) + WhiteKernel(noise_level=0.921)
+Gas,2018-06,5,2,0.1,RBF,-303.01963098452984,-303.1263121434702,-303.07836087953996,0.104**2 * DotProduct(sigma_0=0.0011) + 0.196**2 * RBF(length_scale=0.133) + WhiteKernel(noise_level=0.928)
+Gas,2019-06,8,1,0.1,RBF,-319.0354323485294,-319.15247503563546,-319.09831143664,0.116**2 * DotProduct(sigma_0=0.001) + 0.203**2 * RBF(length_scale=0.13) + WhiteKernel(noise_level=0.918)
+Gas,2020-06,18,1,0.1,RBF,-335.3136596264037,-335.45959382807825,-335.3935940256663,0.118**2 * DotProduct(sigma_0=0.00109) + 0.208**2 * RBF(length_scale=0.136) + WhiteKernel(noise_level=0.913)
+Gas,2021-06,15,1,0.05,RBF,-352.9332928912548,-353.06624004623774,-353.0066612563709,0.108**2 * DotProduct(sigma_0=0.00113) + 0.203**2 * RBF(length_scale=0.122) + WhiteKernel(noise_level=0.921)
+Gas,2022-06,152,1,0.05,RBF,-324.00621496551776,-324.0829872893725,-324.3809865472242,0.231**2 * DotProduct(sigma_0=0.00976) + 3.07**2 * RBF(length_scale=1.08) + WhiteKernel(noise_level=0.566)
+Gas,2023-06,10,2,0.1,RBF,-300.5074885549475,-301.32043298100405,-300.9618000943076,0.0124**2 * DotProduct(sigma_0=100) + 3.03**2 * RBF(length_scale=0.445) + WhiteKernel(noise_level=0.391)
+Gas,2024-06,10,2,0.1,RBF,-318.32236190080243,-318.6466619690369,-318.5298460563663,0.0115**2 * DotProduct(sigma_0=100) + 2.81**2 * RBF(length_scale=0.271) + WhiteKernel(noise_level=0.386)
+Gas,2025-06,10,2,0.1,RBF,-333.7845967978744,-334.4445152995929,-334.1890166541268,0.012**2 * DotProduct(sigma_0=100) + 2.83**2 * RBF(length_scale=0.289) + WhiteKernel(noise_level=0.399)
+Gas,2026-06,8,2,0.1,RBF,-348.6464302649723,-350.792782069368,-350.007362669785,0.0107**2 * DotProduct(sigma_0=100) + 3.17**2 * RBF(length_scale=0.279) + WhiteKernel(noise_level=0.395)
