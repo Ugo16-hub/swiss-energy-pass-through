@@ -1,0 +1,15 @@
+tax,valid_from,rate,unit,source,url
+vat,1995-01-01,6.5,percent,"BAZG, Mehrwertsteuersaetze, publ. 52.15",https://www.bazg.admin.ch/dam/de/sd-web/6IIiloptXCOn/52_15_mehrwertsteuersaetze.pdf
+vat,1999-01-01,7.5,percent,"BAZG, Mehrwertsteuersaetze, publ. 52.15",https://www.bazg.admin.ch/dam/de/sd-web/6IIiloptXCOn/52_15_mehrwertsteuersaetze.pdf
+vat,2001-01-01,7.6,percent,"BAZG, Mehrwertsteuersaetze, publ. 52.15",https://www.bazg.admin.ch/dam/de/sd-web/6IIiloptXCOn/52_15_mehrwertsteuersaetze.pdf
+vat,2011-01-01,8.0,percent,"BAZG, Mehrwertsteuersaetze, publ. 52.15",https://www.bazg.admin.ch/dam/de/sd-web/6IIiloptXCOn/52_15_mehrwertsteuersaetze.pdf
+vat,2018-01-01,7.7,percent,"BAZG, Mehrwertsteuersaetze, publ. 52.15",https://www.bazg.admin.ch/dam/de/sd-web/6IIiloptXCOn/52_15_mehrwertsteuersaetze.pdf
+vat,2024-01-01,8.1,percent,"BAZG, Mehrwertsteuersaetze, publ. 52.15",https://www.bazg.admin.ch/dam/de/sd-web/6IIiloptXCOn/52_15_mehrwertsteuersaetze.pdf
+co2_levy,2008-01-01,12,CHF per tonne CO2,"BAFU, Rueckverteilung der CO2-Abgabe, 10.06.2026, table in section 2",https://www.bafu.admin.ch/dam/de/sd-web/X1vJfsmQOgqo/Historique%20redistribution_D_2026.pdf
+co2_levy,2010-01-01,36,CHF per tonne CO2,"BAFU, Rueckverteilung der CO2-Abgabe, 10.06.2026, table in section 2",https://www.bafu.admin.ch/dam/de/sd-web/X1vJfsmQOgqo/Historique%20redistribution_D_2026.pdf
+co2_levy,2014-01-01,60,CHF per tonne CO2,"BAFU, Emissionen nach CO2-Gesetz, July 2026, section 1.4",https://www.bafu.admin.ch/dam/de/sd-web/YR0e2qmzJAZL/CO2_Publikation_2026-07_DE.pdf
+co2_levy,2016-01-01,84,CHF per tonne CO2,"BAFU, Emissionen nach CO2-Gesetz, July 2026, section 1.4",https://www.bafu.admin.ch/dam/de/sd-web/YR0e2qmzJAZL/CO2_Publikation_2026-07_DE.pdf
+co2_levy,2018-01-01,96,CHF per tonne CO2,"BAFU, Emissionen nach CO2-Gesetz, July 2026, section 1.4",https://www.bafu.admin.ch/dam/de/sd-web/YR0e2qmzJAZL/CO2_Publikation_2026-07_DE.pdf
+co2_levy,2022-01-01,120,CHF per tonne CO2,"BAFU, Emissionen nach CO2-Gesetz, July 2026, section 1.4",https://www.bafu.admin.ch/dam/de/sd-web/YR0e2qmzJAZL/CO2_Publikation_2026-07_DE.pdf
+levy_oil_at_120,2022-01-01,31.80,CHF per 100 l,"BAZG, Berechnung der Abgabesaetze, Heizoel extraleicht",https://www.bazg.admin.ch/dam/en/sd-web/2A87XsPiKVSn/Anhang%202%20Berechnung%20der%20g%C3%BCltigen%20Abgabens%C3%A4tze%20auf%20Brennstoffen.pdf
+levy_gas_at_120,2026-01-01,0.02158,CHF per kWh,"BAZG, Mittlere Erdgaseigenschaften ab 1. Januar 2026",https://www.bazg.admin.ch/dam/en/sd-web/wM3RvPY68itd/20260101-information-erdgas-d.pdf

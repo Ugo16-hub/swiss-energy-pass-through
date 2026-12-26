@@ -15,3 +15,6 @@ __pycache__/
 
 # IMF copyright: fetched by code/01_get_data.py, not redistributed (Requirement 4.15)
 data/raw/gas_eu_monthly.csv
+# Built from the gas price by code/02_clean.ipynb, ignored for the same reason
+data/processed/panel_monthly.csv
+data/processed/features_gas.csv

@@ -3,7 +3,7 @@
 Existing files are kept, so results do not change when a source is updated.
 Use --refresh to download everything again.
 
-Written with Claude (Anthropic), asked for a script that downloads the four raw files.
+Written with Claude (Anthropic), asked for a script that downloads the raw files.
 """
 import argparse
 from pathlib import Path
@@ -15,6 +15,7 @@ FRED = "https://fred.stlouisfed.org/graph/fredgraph.csv?id="
 
 SOURCES = {
     "fso_energy_prices.xlsx": "https://dam-api.bfs.admin.ch/hub/api/dam/assets/37071054/master",
+    "fso_cpi_detail.xlsx": "https://dam-api.bfs.admin.ch/hub/api/dam/assets/37071037/master",
     "brent_daily.csv": FRED + "DCOILBRENTEU",
     "gas_eu_monthly.csv": FRED + "PNGASEUUSDM",
     "usdchf_daily.csv": FRED + "DEXSZUS",
