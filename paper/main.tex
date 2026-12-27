@@ -222,6 +222,8 @@ For heating oil, the gap shrinks to 0.19 ($p=0.118$) without the two shocks. Wit
 
 For gas, Newey-West reports very small p-values, but the bootstrap does not confirm any of them ($p=0.590$ with all lags). Without the shocks, the version with all lags gives 0.58 and 0.53 ($p=0.559$). The short version still shows a gap without the shocks ($p=0.031$), but it gets little weight here: it ignores the delay of the tariffs, and the jumps of October 2021 and January 2022 are still in that sample.
 
+Rockets and feathers is about speed, so a check of the early months, with all lags, was added after the first results. Without the shocks, rises and falls of heating oil reach practically the same total after six months, but rises still seem slightly faster at first: 0.92 against 0.67 in the same month, and 1.15 against 0.97 after one month. These differences are not significant (Newey-West: $p=0.103$ and $p=0.236$; bootstrap: $p=0.200$ and $p=0.362$). Until June 2021, the gap of 0.33 in the same month is borderline with Newey-West ($p=0.050$) but not significant with the bootstrap ($p=0.128$), and for gas the bootstrap finds no gap in any of these months.
+
 The results therefore show \emph{no robust evidence} of rockets and feathers. This does not prove that prices are symmetric: the standard errors are large, and monthly data can hide differences of a few days or weeks. The result fits the literature in \cref{sec:literature}. Ederington et al.\ (2018) \cite{ederington2018} report that asymmetry is found less often in monthly data, and Ogbuabor et al.\ (2019) \cite{ogbuabor2019} that it can vanish when the test is changed. Haliloglu and Berument (2024) \cite{haliloglu2024} likewise find that the effect for diesel fades in the long run, in line with the smaller gap found here when more lags are allowed. The result differs from Bacon (1991) \cite{bacon1991} and from Borenstein, Cameron and Gilbert (1997) \cite{borenstein1997}, who studied petrol with data of a higher frequency.
 
 As a short comparison, the last rows of \cref{tab:robustness} show motor fuels. Petrol shows no gap ($p=0.337$). Diesel, a product close to heating oil, shows a similar gap on the full sample. The test was not repeated for diesel without the crises.
@@ -288,7 +290,7 @@ The results have five main limits.
 \label{sec:conclusion}
 In conclusion, world oil prices reach Swiss heating oil prices fast and fully. World gas prices reach Swiss gas tariffs slowly, partially and in steps: 0.42 francs per franc of a rise and 0.25 of a fall after twelve months.
 
-Moreover, there is no robust evidence of rockets and feathers. The full sample suggests that heating oil rises faster than it falls, but the gap depends on the crisis months and on the number of lags. A study of the full sample alone would have reached the opposite conclusion. Prices may still be asymmetric in ways that these data cannot show.
+Moreover, there is no robust evidence of rockets and feathers. The full sample suggests that heating oil rises faster than it falls, but the gap depends on the crisis months and on the number of lags. A study of the full sample alone would have reached the opposite conclusion. Without the crises, rises and falls of heating oil reach practically the same total after six months, but a small difference in speed in the first months cannot be excluded. Prices may still be asymmetric in ways that these data cannot show.
 
 Finally, no model predicts next month's price significantly better than ``no change'', neither the regression, nor gradient boosting, nor the Gaussian process. The intervals of the Gaussian process are honest in normal months and too narrow in a crisis, which is when a household would need them most.
 
@@ -328,9 +330,9 @@ This paper & Search the literature and compare it with the results, draft the te
 \end{tabular}}
 \end{table}
 
-\enlargethispage{\baselineskip}
 \paragraph{Reused course code} The cross-validation loop in \texttt{03\_model.ipynb} is adapted from lecture 4 (\texttt{demo/k-fold\_cross\_validation.py}), with time-ordered folds. The use of \texttt{GaussianProcessRegressor} follows the example of lecture 10 (slides 44 to 47). No other code was reused.
 
+\newpage
 \bibliographystyle{siamplain}
 \bibliography{references}
 \end{document}
