@@ -41,7 +41,7 @@ The gas price is not in this repository. Step 1 downloads it, and step 2 rebuild
 
 ## Presentation
 
-Recording: [LINK]
+Recording: https://youtu.be/ria0lydkt10
 
 ## Use of AI tools
 
