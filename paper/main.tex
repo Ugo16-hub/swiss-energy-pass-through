@@ -69,7 +69,7 @@ The paper is organised as follows. First, \Cref{sec:literature} presents the res
 
 \paragraph{Rockets and feathers (Q2)} This metaphor describes asymmetric price transmission: consumer prices shoot up like a rocket when costs rise, but drift down like a feather when costs fall. It was popularised by Bacon (1991) \cite{bacon1991}, who found this pattern in UK petrol prices, although the difference he measured was small. Borenstein, Cameron and Gilbert (1997) \cite{borenstein1997} also find that US petrol prices react faster to rises than to falls, and suggest that inventories and the short-run market power of sellers may play a role.
 
-Later evidence is mixed. For Germany, Kirchg\"assner and K\"ubler (1992) \cite{kirchgaessner1992} find some asymmetry in the 1970s, but fast and symmetric adjustment in the 1980s. Arpa et al.\ \cite{arpa2006} find no significant difference in Austria, and only very small ones in five other countries. In a review, Ederington et al.\ (2018) \cite{ederington2018} report that about 60\% of roughly 400 published tests show asymmetry, and that it is found less often with monthly data. Ogbuabor et al.\ (2019) \cite{ogbuabor2019} show that results can depend on how the test is built: in Germany, France, Italy and Spain, most of the asymmetry in prices without taxes vanishes once the exchange rate is included. For Switzerland, the Price Supervisor (2023) \cite{pue2023} examines petrol and diesel margins after the shock of 2022. The report cannot rule out rockets and feathers, but considers its data too limited for a firm conclusion.
+Later evidence is mixed. For Germany, Kirchg\"assner and K\"ubler (1992) \cite{kirchgaessner1992} find some asymmetry in the 1970s, but fast and symmetric adjustment in the 1980s. Arpa et al.\ \cite{arpa2006} find no significant difference in Austria, and only very small ones in five other countries. In a review, Ederington et al.\ (2018) \cite{ederington2018} report a meta-analysis by Perdiguero-Garc\'ia (2013) in which about 60\% of roughly 400 results on petrol prices show asymmetry. They also note that asymmetry is found less often with monthly data. Ogbuabor et al.\ (2019) \cite{ogbuabor2019} show that results can depend on how the test is built: in Germany, France, Italy and Spain, most of the rockets and feathers effect in prices without taxes vanishes once the exchange rate is included. For diesel in 27 European countries, not including Switzerland, Haliloglu and Berument (2024) \cite{haliloglu2024} find mixed results: overall, prices react more to rises than to falls of the crude oil price in the short run, but in the long run this effect vanishes or reverses. For Switzerland, the Price Supervisor (2023) \cite{pue2023} examines petrol and diesel margins after the shock of 2022. The report sees some signs of rockets and feathers, but considers its data too limited for a firm conclusion.
 
 Additionally, these papers focus mainly on motor fuels. Heating oil is usually studied alongside petrol and diesel rather than for itself, and none of them tests asymmetry for Swiss heating oil or compares the asymmetry of heating oil with that of household gas. How the two main fossil heating fuels react to the same crises therefore remains an open question.
 
@@ -162,9 +162,7 @@ where $P^{\mathrm{paid}}_t$ is the price paid by households in month $t$, $\math
 \includegraphics[width=\textwidth]{eda_oil_brent}%
 \caption{\textbf{Swiss heating oil and Brent prices, 2000--2026.} Both in francs per 100 litres, heating oil before taxes. Grey: 2022 and 2026 shocks. The two lines move closely together, both up and down.}
 \label{fig:oil}
-\end{figure}
-\begin{figure}[tbhp]
-\centering
+\vspace{9pt}
 \includegraphics[width=\textwidth]{eda_gas_ttf}%
 \caption{\textbf{Swiss household gas and European gas prices, 2000--2026.} Both in francs per kWh, household gas (type II) before taxes. Grey: 2022 and 2026 shocks. The Swiss tariff moves in steps and peaks only after the European price has fallen back.}
 \label{fig:gas}
@@ -224,13 +222,13 @@ For heating oil, the gap shrinks to 0.19 ($p=0.118$) without the two shocks. Wit
 
 For gas, Newey-West reports very small p-values, but the bootstrap does not confirm any of them ($p=0.590$ with all lags). Without the shocks, the version with all lags gives 0.58 and 0.53 ($p=0.559$). The short version still shows a gap without the shocks ($p=0.031$), but it gets little weight here: it ignores the delay of the tariffs, and the jumps of October 2021 and January 2022 are still in that sample.
 
-The results therefore show \emph{no robust evidence} of rockets and feathers. This does not prove that prices are symmetric: the standard errors are large, and monthly data can hide differences of a few days or weeks. The result fits the literature in \cref{sec:literature}. Ederington et al.\ (2018) \cite{ederington2018} report that asymmetry is found less often in monthly data, and Ogbuabor et al.\ (2019) \cite{ogbuabor2019} that it can vanish when the test is changed. It differs from Bacon (1991) \cite{bacon1991} and from Borenstein, Cameron and Gilbert (1997) \cite{borenstein1997}, who studied petrol with data of a higher frequency.
+The results therefore show \emph{no robust evidence} of rockets and feathers. This does not prove that prices are symmetric: the standard errors are large, and monthly data can hide differences of a few days or weeks. The result fits the literature in \cref{sec:literature}. Ederington et al.\ (2018) \cite{ederington2018} report that asymmetry is found less often in monthly data, and Ogbuabor et al.\ (2019) \cite{ogbuabor2019} that it can vanish when the test is changed. Haliloglu and Berument (2024) \cite{haliloglu2024} likewise find that the effect for diesel fades in the long run, in line with the smaller gap found here when more lags are allowed. The result differs from Bacon (1991) \cite{bacon1991} and from Borenstein, Cameron and Gilbert (1997) \cite{borenstein1997}, who studied petrol with data of a higher frequency.
 
 As a short comparison, the last rows of \cref{tab:robustness} show motor fuels. Petrol shows no gap ($p=0.337$). Diesel, a product close to heating oil, shows a similar gap on the full sample. The test was not repeated for diesel without the crises.
 
 \Needspace{5\baselineskip}
 \subsection{Q3: forecasting next month's price}
-\paragraph{No model significantly beats ``no change''} \Cref{tab:forecasts} shows ratios close to 1 for heating oil and mostly above 1 for gas. All p-values against no change are at least 0.296. This extends to Swiss consumer prices what Alquist, Kilian and Vigfusson (2011) \cite{alquist2011} find for the oil price itself.
+\paragraph{No model significantly beats ``no change''} \Cref{tab:forecasts} shows ratios close to 1 for heating oil and mostly above 1 for gas. All p-values against no change are at least 0.296. This is close to what Alquist, Kilian and Vigfusson (2011) \cite{alquist2011} find for the oil price itself, where most models do not beat ``no change'' either. One exception is models based on industrial raw material prices, over one to three months.
 
 \begin{table}[tbhp]
 \caption{\textbf{Forecast errors, June 2010 to November 2026.} RMSE of ``no change'' in CHF per 100 litres (oil) and centimes per kWh (gas). The last three columns divide the RMSE of each model by it: below 1 is better than no change. In brackets: p-values of the Diebold-Mariano test, full period only.}
@@ -277,21 +275,22 @@ Boosting has a lower error than the regression only for gas: its RMSE is 1.008 t
 \subsection{Robustness and limits}
 \Cref{tab:robustness} repeats the regression with one change at a time. The order size, the taxes and the averaging window hardly change the picture: rises stay between 1.25 and 1.51 for oil and between 0.10 and 0.11 for gas. In logarithms, which measure percent per percent, the gap for oil is not significant ($p=0.226$).
 
-The results have four main limits.
+The results have five main limits.
 \begin{itemize}
 \item \textbf{Average prices.} The FSO warns that its average prices are a by-product of the consumer price index: the offers behind them can change from month to month, so comparing two months is not a pure price change (FSO, 2026) \cite{fso_prices}. They are used because only they are in francs. As a check, the regression was repeated with the official price indices, which are made for comparison over time. The results are almost the same, and the monthly changes of prices and indices, in logarithms, have a correlation of 1.000 for oil and 0.986 for gas.
 \item \textbf{No data on margins.} Refining margins, supply contracts and stocks are not observed. The results say how much is passed on, but not why.
+\item \textbf{Exchange rate.} World prices are converted to francs, so a change in the oil price and a change in the exchange rate are assumed to have the same effect. Haliloglu and Berument (2024) \cite{haliloglu2024} find that diesel prices react more strongly to the exchange rate.
 \item \textbf{Few crisis months.} There are only 21. Results by crisis are descriptions, not proofs.
 \item \textbf{Monthly data.} Reactions within a month are invisible, and one world price stands for all purchases of a supplier.
 \end{itemize}
 
 \section{Conclusion}
 \label{sec:conclusion}
-World oil prices reach Swiss heating oil prices fast and fully. World gas prices reach Swiss gas tariffs slowly, partially and in steps: 0.42 francs per franc of a rise and 0.25 of a fall after twelve months.
+In conclusion, world oil prices reach Swiss heating oil prices fast and fully. World gas prices reach Swiss gas tariffs slowly, partially and in steps: 0.42 francs per franc of a rise and 0.25 of a fall after twelve months.
 
-There is no robust evidence of rockets and feathers. The full sample suggests that heating oil rises faster than it falls, but the gap depends on the crisis months and on the number of lags. A study of the full sample alone would have reached the opposite conclusion. Prices may still be asymmetric in ways that these data cannot show.
+Moreover, there is no robust evidence of rockets and feathers. The full sample suggests that heating oil rises faster than it falls, but the gap depends on the crisis months and on the number of lags. A study of the full sample alone would have reached the opposite conclusion. Prices may still be asymmetric in ways that these data cannot show.
 
-No model predicts next month's price significantly better than ``no change'', neither the regression, nor gradient boosting, nor the Gaussian process. The intervals of the Gaussian process are honest in normal months and too narrow in a crisis, which is when a household would need them most.
+Finally, no model predicts next month's price significantly better than ``no change'', neither the regression, nor gradient boosting, nor the Gaussian process. The intervals of the Gaussian process are honest in normal months and too narrow in a crisis, which is when a household would need them most.
 
 Three extensions would help: weekly prices, to see reactions within a month; data on refining margins and gas supply contracts, to explain the size of pass-through; and a model whose noise can change over time, to widen the intervals in a crisis.
 
@@ -299,7 +298,7 @@ Three extensions would help: weekly prices, to see reactions within a month; dat
 \setlength{\intextsep}{8pt}
 \section{Declaration of tools}
 \label{sec:tools}
-\paragraph{Generative AI} One generative tool was used, Claude (Anthropic), in two forms: the Claude chat app, from November to 27 December 2026, and Claude Code, on 26 and 27 December 2026. \Cref{tab:ai} says what for. The author approved the scope and the choices. Each code file written with Claude says so in a comment, and the full log is in \texttt{ai\_use.md}.
+\paragraph{Generative AI} One generative tool was used, Claude (Anthropic), in two forms: the Claude chat app and Claude Code. \Cref{tab:ai} details how they were used. The scope and the choices were planned in advance with Claude, then reviewed and approved by the author at each stage. Each code file written with Claude Code says so in a comment, and the full log is in \texttt{ai\_use.md}.
 
 \begin{table}[tbhp]
 \caption{\textbf{Use of Claude (Anthropic).}}
@@ -310,20 +309,21 @@ Three extensions would help: weekly prices, to see reactions within a month; dat
 \toprule
 File or section & What it was asked to do \\
 \midrule
-\multicolumn{2}{l}{\emph{Claude chat app, November to 27 December 2026}} \\
-Topic and proposal & Help to choose the topic, draft the proposal \\
+\multicolumn{2}{l}{\emph{Claude chat app}} \\
+Topic and proposal & Help to choose and narrow the topic, draft the proposal \\
 Methods and outline & Plan the methods and the outline of the paper \\
 Literature & Search and check the literature \\
 Results & Check results, help to word the findings \\
 Text of this paper & Review and rewrite parts of the text \\
+Presentation & Help to prepare the slides and the script \\
 \midrule
-\multicolumn{2}{l}{\emph{Claude Code, 26 and 27 December 2026}} \\
+\multicolumn{2}{l}{\emph{Claude Code}} \\
 Repository, \texttt{README.md}, \texttt{01\_get\_data.py} & Set up the structure, write the download script, name the files, list the licences \\
 \texttt{swiss\_tax\_rates.csv} & Find the official VAT and \COtwo{} levy pages and enter the rates \\
 \texttt{02\_clean.ipynb}, \texttt{helpers.py} & Propose cleaning choices with alternatives, then write and run the approved version with checks and plots \\
 \texttt{03\_model.ipynb} & Propose the models and the test, write and run the approved version, add the block bootstrap \\
 \texttt{04\_figures.ipynb} & Write the figures and tables \\
-This paper & Search and read the literature, draft the text and the reference list, check the numbers, apply the author's corrections, typeset \\
+This paper & Search the literature and compare it with the results, draft the text and the reference list, check the numbers, apply the author's corrections, typeset \\
 \bottomrule
 \end{tabular}}
 \end{table}
