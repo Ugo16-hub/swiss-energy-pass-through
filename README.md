@@ -20,7 +20,7 @@ How fast and how fully do world oil and gas price shocks reach Swiss consumer pr
 
 `code/helpers.py` holds the functions used by more than one notebook. Each notebook runs from top to bottom in a fresh kernel, from the `code/` folder.
 
-Running time, measured on a Windows laptop with 22 logical cores: step 1 under 1 minute, step 2 about 15 seconds, step 3 between 1 and 3 minutes depending on the load of the machine, step 4 about 15 seconds. Step 3 uses up to 8 cores and takes longer with fewer. Time in the Nuvolos workspace: to be measured. No GPU or other special resource is needed.
+Running time, measured on a Windows laptop with 22 logical cores: step 1 under 1 minute, step 2 about 15 seconds, step 3 between 1 and 3 minutes depending on the load of the machine, step 4 about 15 seconds. Step 3 uses up to 8 cores and takes longer with fewer. Running time, measured in the Nuvolos workspace: about 3 minutes in total (get data 1 s, clean 9 s, models 2 min 33 s, figures 7 s), plus the installation of the packages. Tested from a fresh clone on Nuvolos with Python 3.12 and scikit-learn 1.8, and on a laptop with scikit-learn 1.9. The result tables are identical. No GPU or other special resource is needed.
 
 ## Paper
 

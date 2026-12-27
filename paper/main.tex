@@ -292,7 +292,7 @@ Moreover, there is no robust evidence of rockets and feathers. The full sample s
 
 Finally, no model predicts next month's price significantly better than ``no change'', neither the regression, nor gradient boosting, nor the Gaussian process. The intervals of the Gaussian process are honest in normal months and too narrow in a crisis, which is when a household would need them most.
 
-Three extensions would help: weekly prices, to see reactions within a month; data on refining margins and gas supply contracts, to explain the size of pass-through; and a model whose noise can change over time, to widen the intervals in a crisis.
+To further extend this research, three directions may help to overcome the current limits and reveal new findings: weekly prices, to see reactions within a month; data on refining margins and gas supply contracts, to explain the size of pass-through; and a model whose noise can change over time, to widen the intervals in a crisis.
 
 \appendix
 \setlength{\intextsep}{8pt}
@@ -328,6 +328,7 @@ This paper & Search the literature and compare it with the results, draft the te
 \end{tabular}}
 \end{table}
 
+\enlargethispage{\baselineskip}
 \paragraph{Reused course code} The cross-validation loop in \texttt{03\_model.ipynb} is adapted from lecture 4 (\texttt{demo/k-fold\_cross\_validation.py}), with time-ordered folds. The use of \texttt{GaussianProcessRegressor} follows the example of lecture 10 (slides 44 to 47). No other code was reused.
 
 \bibliographystyle{siamplain}
