@@ -59,7 +59,7 @@ The goal of this paper is to measure how world oil and gas prices reach the pric
 \item \textbf{Q3.} Can models predict next month's price, including in a crisis?
 \end{itemize}
 
-The paper is organised as follows. First, \Cref{sec:literature} presents the research question and the findings of the literature. Second, \Cref{sec:method} explains the methodology: a regression for Q1 and Q2, and a forecasting test for Q3. Third, \Cref{sec:data} describes the data set and its cleaning. Fourth, \Cref{sec:implementation} covers the implementation and the code. Fifth, \Cref{sec:results} presents the results, question by question, with their limits. Finally, \Cref{sec:conclusion} concludes. The appendix declares the tools used.
+The paper is organised as follows. First, \Cref{sec:literature} presents the research question and the findings of the literature. Second, \Cref{sec:method} explains the methodology: a regression for Q1 and Q2, and a forecasting test for Q3. Third, \Cref{sec:data} describes the data set and its cleaning. Fourth, \Cref{sec:implementation} covers the implementation and the code. Fifth, \Cref{sec:results} presents the results, question by question, with their limits. Finally, \Cref{sec:conclusion} concludes and proposes directions for future research. The appendix declares the tools used.
 
 \section{Research question and literature}
 \label{sec:literature}
@@ -75,7 +75,7 @@ Additionally, these papers focus mainly on motor fuels. Heating oil is usually s
 
 \paragraph{Forecasting (Q3)} Finally, Alquist, Kilian and Vigfusson (2011) \cite{alquist2011} find that, for the dollar price of oil, the forecast ``no change'' is at least as accurate as simple econometric models or surveys. Consumer prices could be easier to predict, because they may follow the world price with a delay.
 
-This paper addresses the gaps in four ways. First, it compares two heating fuels with very different price setting in one country: heating oil, whose price moves almost every month, and gas, whose tariff often stays the same for months. Second, it uses the crises of 2022 and 2026 as stress tests. Third, it combines two views: how prices are passed on, and whether this helps to forecast them on data the models have not seen. Fourth, it tests whether an apparent asymmetry survives without the crisis months. To the best of the author's knowledge, no earlier study examines asymmetric pass-through for Swiss heating oil and gas.
+This paper addresses the gaps in four ways. First, it compares two heating fuels with very different price setting in one country: heating oil, whose price moves almost every month, and gas, whose tariff often stays the same for months. Second, it uses the crises of 2022 and 2026 as stress tests. Third, it combines two views: how prices are passed on, and whether this helps to forecast them on data the models have not seen. Fourth, it tests whether an apparent asymmetry survives without the crisis months.
 
 \section{Methodology}
 \label{sec:method}
@@ -173,7 +173,7 @@ where $P^{\mathrm{paid}}_t$ is the price paid by households in month $t$, $\math
 \label{sec:implementation}
 The code is public at \url{https://github.com/Ugo16-hub/swiss-energy-pass-through}. Each stage is one file: \texttt{01\_get\_data.py} downloads the data, \texttt{02\_clean.ipynb} cleans them, \texttt{03\_model.ipynb} fits and tests the models, and \texttt{04\_figures.ipynb} writes every figure and results table of this paper. Each notebook runs from top to bottom in a fresh kernel and passes files to the next one. Shared functions are in \texttt{helpers.py}, and \texttt{requirements.txt} lists the packages.
 
-The code uses Python 3.12 with pandas, statsmodels 0.15 for the regression and its tests, and scikit-learn 1.9 for boosting and the Gaussian process. The random seed is fixed at 2026. The notebooks contain checks, for example that rises and falls add up to the change and that the robustness code reproduces the baseline. On a laptop, stage 3 takes 1 to 3 minutes with up to 8 processor cores, and every other stage less than one minute. No graphics card is needed, because the models are small and run on a standard processor. All four stages were also run from a fresh copy of the repository, with identical result files.
+The code uses Python 3.12 with pandas, statsmodels 0.15 for the regression and its tests, and scikit-learn 1.9 for boosting and the Gaussian process. The random seed is fixed at 2026. The notebooks contain checks, for example that rises and falls add up to the change and that the robustness code reproduces the baseline. On a laptop, stage 3 takes 1 to 3 minutes with up to 8 processor cores, and every other stage less than one minute. No graphics card is needed, because the models are small and run on a standard processor. All four stages were also run from a fresh copy of the repository, with identical result tables.
 
 \section{Results}
 \label{sec:results}
@@ -317,7 +317,7 @@ Methods and outline & Plan the methods and the outline of the paper \\
 Literature & Search and check the literature \\
 Results & Check results, help to word the findings \\
 Text of this paper & Review and rewrite parts of the text \\
-Presentation & Help to prepare the slides and the script \\
+Presentation & Help to prepare the slides and the script; cut and merge the author's video recordings; write the subtitles \\
 \midrule
 \multicolumn{2}{l}{\emph{Claude Code}} \\
 Repository, \texttt{README.md}, \texttt{01\_get\_data.py} & Set up the structure, write the download script, name the files, list the licences \\

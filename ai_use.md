@@ -10,6 +10,7 @@ Source for the paper's appendix (Requirements 5.2 and 6.6). One line per use.
 | 2026-11 to 2026-12-27 | Claude (Anthropic), chat app | results | Check results and help to word the findings |
 | 2026-11 to 2026-12-27 | Claude (Anthropic), chat app | `paper/main.tex` | Review and rewrite parts of the text |
 | 2026-11 to 2026-12-27 | Claude (Anthropic), chat app | presentation | Help to prepare the slides and the script |
+| 2026-12-27 | Claude (Anthropic), chat app | video | Cut and merge the student's video recordings and write the subtitles |
 | 2026-12-26 | Claude (Anthropic) | repository structure, `README.md`, `code/01_get_data.py` | Set up the repository and write the download script |
 | 2026-12-26 | Claude (Anthropic) | `data/raw/` file names, `code/01_get_data.py`, `README.md` | Rename the raw files, update the FSO asset number, fill in the licences given by the student |
 | 2026-12-26 | Claude (Anthropic) | cleaning plan for `code/02_clean.ipynb` | Inspect the raw data and propose cleaning choices with alternatives, for the student to decide |
