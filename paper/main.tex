@@ -1,0 +1,335 @@
+% Oil and gas price pass-through to Swiss heating prices. Semester project, Advanced Data Analytics 2026.
+% Drafted and revised with Claude (Anthropic); scope and choices approved by the author. See the appendix.
+% Figures and tables in figures/ are written by code/04_figures.ipynb. Do not edit them by hand.
+\documentclass[onefignum,onetabnum]{siamart171218}
+
+\usepackage[utf8]{inputenc}
+\usepackage{amsfonts,amsmath}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{needspace}
+\graphicspath{{figures/}}
+\newcommand{\creflastconjunction}{, and~}
+\newcommand{\COtwo}{CO\textsubscript{2}}
+\newcommand{\papertable}[1]{{\footnotesize\setlength{\tabcolsep}{3pt}\input{figures/table_#1.tex}}}
+\emergencystretch=1.5em
+% less white space around the figures
+\setlength{\textfloatsep}{12pt plus 2pt minus 3pt}
+\setlength{\floatsep}{9pt plus 2pt minus 2pt}
+\setlength{\intextsep}{9pt plus 2pt minus 2pt}
+\setlength{\abovecaptionskip}{4pt}
+
+\headers{Oil and gas pass-through to Swiss heating prices}{Ugo Ortolini}
+\title{Rockets, feathers and crises: how world oil and gas prices reach Swiss heating prices}
+\author{Ugo Ortolini\thanks{HEC Lausanne, University of Lausanne. Semester project, Advanced Data Analytics, autumn 2026.}}
+
+\ifpdf
+\hypersetup{
+  pdftitle={Rockets, feathers and crises: how world oil and gas prices reach Swiss heating prices},
+  pdfauthor={Ugo Ortolini}
+}
+\fi
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+This paper studies how world oil and gas prices reach the prices that Swiss households pay for heating oil and gas, with monthly data from May 2000 to November 2026. A regression that treats rises and falls separately shows that heating oil reacts fast and fully: most of the change arrives within one month. Gas reacts slowly, partially and in steps: after twelve months, 0.42 francs of a one-franc rise and 0.25 francs of a one-franc fall have been passed on. Heating oil seems to rise faster than it falls, but this gap is not robust. It disappears when the crises of 2022 and 2026 are left out and more lags are allowed. The next month is then forecast with the regression, gradient boosting and a Gaussian process, always trained on past data only. None of them significantly beats the simple forecast that the price does not change. The 95\% intervals of the Gaussian process hold in normal months but are too narrow in the crises, except for gas in 2026.
+\end{abstract}
+
+\begin{keywords}
+price pass-through, asymmetric adjustment, heating oil, natural gas, walk-forward evaluation, gradient boosting, Gaussian process
+\end{keywords}
+
+\begin{AMS}
+62P20, 62M10, 62J05
+\end{AMS}
+
+\section{Introduction}
+\label{sec:intro}
+Oil and gas still heat about half of the residential buildings in Switzerland: 35\% used oil and 17\% used gas in 2024 (Federal Statistical Office, 2025) \cite{fso_buildings}. When world energy prices jump, these households want to know three things: how much of the jump they will pay, how soon, and whether their bill will come down again when world prices fall.
+
+Two recent shocks make the question urgent. After Russia invaded Ukraine in February 2022, the European gas price reached 22.9 centimes (0.229 francs) per kWh in August 2022, ten times its level of April 2021 (International Monetary Fund, 2026) \cite{imf_gas}, converted to centimes by own calculation. After the war in Iran began on 28 February 2026, the price that Swiss households pay for 100 litres of heating oil rose from 91.33 francs in February to 120.58 francs in March. It peaked at 168.68 francs in October and was 161.19 francs in November (Federal Statistical Office, 2026) \cite{fso_prices}. These prices are for an order of 3,001 to 6,000 litres, taxes included.
+
+The goal of this paper is to measure how world oil and gas prices reach the prices that Swiss households pay for heating, and to test whether this can be predicted. For this, three research questions are explored:
+\begin{itemize}
+\item \textbf{Q1.} How fast and how fully do world oil and gas prices reach Swiss heating oil and gas prices?
+\item \textbf{Q2.} Do prices rise faster than they fall (``rockets and feathers'')?
+\item \textbf{Q3.} Can models predict next month's price, including in a crisis?
+\end{itemize}
+
+The paper is organised as follows. First, \Cref{sec:literature} presents the research question and the findings of the literature. Second, \Cref{sec:method} explains the methodology: a regression for Q1 and Q2, and a forecasting test for Q3. Third, \Cref{sec:data} describes the data set and its cleaning. Fourth, \Cref{sec:implementation} covers the implementation and the code. Fifth, \Cref{sec:results} presents the results, question by question, with their limits. Finally, \Cref{sec:conclusion} concludes. The appendix declares the tools used.
+
+\section{Research question and literature}
+\label{sec:literature}
+\emph{Pass-through} is the part of a change in the world price that reaches the consumer price. If the world price rises by one franc and the consumer price by 0.40 francs, pass-through is 0.40, or 40\%.
+
+\paragraph{How fast and how fully (Q1)} For oil products, pass-through is usually large. Arpa et al.\ (2006) \cite{arpa2006} study weekly prices without taxes in the EU. In almost all countries, heating oil reacts more strongly to crude oil in the long run than diesel or petrol do. In some countries they estimate that more than 100\% of a crude oil change is passed on, although never significantly more. One explanation they report is that refineries also make cheap by-products and recover the loss on the better products. For gas, Hernn\"as et al.\ (2023) \cite{hernnas2023} compare wholesale and retail prices in the EU around the 2022 peak: retail prices rose on average by half as much as wholesale prices, with large differences between countries, from 0\% to 153\%.
+
+\paragraph{Rockets and feathers (Q2)} This metaphor describes asymmetric price transmission: consumer prices shoot up like a rocket when costs rise, but drift down like a feather when costs fall. It was popularised by Bacon (1991) \cite{bacon1991}, who found this pattern in UK petrol prices, although the difference he measured was small. Borenstein, Cameron and Gilbert (1997) \cite{borenstein1997} also find that US petrol prices react faster to rises than to falls, and suggest that inventories and the short-run market power of sellers may play a role.
+
+Later evidence is mixed. For Germany, Kirchg\"assner and K\"ubler (1992) \cite{kirchgaessner1992} find some asymmetry in the 1970s, but fast and symmetric adjustment in the 1980s. Arpa et al.\ \cite{arpa2006} find no significant difference in Austria, and only very small ones in five other countries. In a review, Ederington et al.\ (2018) \cite{ederington2018} report that about 60\% of roughly 400 published tests show asymmetry, and that it is found less often with monthly data. Ogbuabor et al.\ (2019) \cite{ogbuabor2019} show that results can depend on how the test is built: in Germany, France, Italy and Spain, most of the asymmetry in prices without taxes vanishes once the exchange rate is included. For Switzerland, the Price Supervisor (2023) \cite{pue2023} examines petrol and diesel margins after the shock of 2022. The report cannot rule out rockets and feathers, but considers its data too limited for a firm conclusion.
+
+Additionally, these papers focus mainly on motor fuels. Heating oil is usually studied alongside petrol and diesel rather than for itself, and none of them tests asymmetry for Swiss heating oil or compares the asymmetry of heating oil with that of household gas. How the two main fossil heating fuels react to the same crises therefore remains an open question.
+
+\paragraph{Forecasting (Q3)} Finally, Alquist, Kilian and Vigfusson (2011) \cite{alquist2011} find that, for the dollar price of oil, the forecast ``no change'' is at least as accurate as simple econometric models or surveys. Consumer prices could be easier to predict, because they may follow the world price with a delay.
+
+This paper addresses the gaps in four ways. First, it compares two heating fuels with very different price setting in one country: heating oil, whose price moves almost every month, and gas, whose tariff often stays the same for months. Second, it uses the crises of 2022 and 2026 as stress tests. Third, it combines two views: how prices are passed on, and whether this helps to forecast them on data the models have not seen. Fourth, it tests whether an apparent asymmetry survives without the crisis months. To the best of the author's knowledge, no earlier study examines asymmetric pass-through for Swiss heating oil and gas.
+
+\section{Methodology}
+\label{sec:method}
+Following the literature review, three choices were made to answer the research questions: world prices are converted to francs, taxes are removed, and any asymmetry is tested again with another sample and with other lags. The project has two parts: a regression that explains (Q1 and Q2) and a walk-forward test that forecasts (Q3).
+
+\subsection{A regression with separate rises and falls}
+Let $y_t$ be the change of the Swiss price before taxes from month $t-1$ to month $t$, and $\Delta_t$ the change of the world price in francs, in the same unit. The change $\Delta_t$ is split into $\mathrm{rise}_t=\max(\Delta_t,0)$ and $\mathrm{fall}_t=\min(\Delta_t,0)$, and the prediction is
+\begin{equation}
+\label{eq:model}
+\hat y_t = w_0 + \sum_{j=0}^{L} w^+_j\,\mathrm{rise}_{t-j} + \sum_{j=0}^{L} w^-_j\,\mathrm{fall}_{t-j}.
+\end{equation}
+This linear regression is estimated by ordinary least squares, with past changes (\emph{lags}) as inputs, and the rise/fall split is derived from the literature on asymmetric pass-through. The sum $w^+_0+\dots+w^+_h$ is the pass-through of a rise after $h$ months, and the same sum of $w^-_j$ is the pass-through of a fall. The unit is francs per franc, not logarithms, because a sum of 1 then has a clear meaning: full pass-through. An alternative from the literature is the error-correction model, which also uses the gap between the price and its long-run level. The simpler form is kept because its coefficients answer the questions of this paper directly.
+
+\paragraph{Number of lags} The number $L$ is chosen by cross-validation: the model is fitted on one part of the data, its mean squared error is measured on another part, and the best $L$ is kept. The data are not split randomly; the folds follow the order of time instead, because random folds would use the future to predict the past. Only the first 120 months are used. This gives $L=1$ for oil and $L=0$ for gas. A gas model with only the current month cannot show speed. A version with all lags is therefore also reported: 6 months for oil and 12 for gas, whose tariffs change rarely. The decision to make this version the main gas result was taken after seeing the first results.
+
+\paragraph{Tests} \emph{Newey-West} standard errors (statsmodels developers, 2026) \cite{statsmodels} measure uncertainty when errors are uneven and linked from month to month, here up to 12 months. A \emph{Wald test} asks whether two sums of coefficients differ by more than chance. For gas, the Newey-West error of the difference between rises and falls was suspiciously small (0.02), far below the errors of the two sums (0.12 and 0.13), because a few months of 2022 dominate. A \emph{block bootstrap} was therefore added, also after the first results: blocks of 12 months are redrawn at random 1,999 times, the model is refitted each time, and the spread of the difference is recorded.
+
+\subsection{Walk-forward forecasts}
+A \emph{walk-forward} test trains on all months up to $t$, forecasts month $t+1$, adds one month and repeats, as a real forecaster would. The first training window has 120 monthly changes: enough to fit the models, and it leaves 198 forecasts per fuel, from June 2010 to November 2026. All models see the same inputs: rises and falls up to month $t$, with the number of lags chosen as above (two months for oil, one for gas). Scaling is redone every month and settings are chosen again every 12 months, always on past data only.
+
+\begin{itemize}
+\item \textbf{No change.} Next month's price equals this month's. This is the benchmark: a useful model must beat it.
+\item \textbf{Regression.} Equation \cref{eq:model} without the current month.
+\item \textbf{Gradient boosting} (scikit-learn developers, 2026) \cite{sklearn_ens}. This model adds up many small decision trees, where each new tree corrects the errors of the previous ones. Trees split the data at thresholds, so they can capture sudden steps. This suits gas tariffs, which stay flat and then jump. Because the sample is small, the trees are kept simple to avoid overfitting: a depth of 1 or 2, at least 5 months per leaf, at most 200 trees, and a learning rate of 0.05 or 0.1. It is the only tree ensemble used.
+\item \textbf{Gaussian process} (scikit-learn developers, 2026) \cite{sklearn_gp}. This model treats each price change as an unknown function of the inputs plus random noise, $y=f(x)+\epsilon$. Instead of a single number, it returns a mean and a standard deviation $\sigma$ for each forecast, which gives a 95\% interval of $\pm1.96\,\sigma$. The function combines a linear part, able to follow large movements, with a smooth part for more complex patterns. Two kernels are compared for the smooth part: RBF, which assumes very smooth functions, and Mat\'ern, which allows rougher ones. The kernel with the highest log marginal likelihood on the training data is kept. RBF is selected in 11 of 17 yearly choices for oil and in all 17 for gas, although the two likelihoods are almost equal.
+\end{itemize}
+
+Errors are measured with the mean absolute error (MAE) and the root mean squared error (RMSE), which weighs large errors more. They are divided by the errors of ``no change'', so a ratio below 1 is an improvement and fuels can be compared. The \emph{Diebold-Mariano test} asks whether two forecasts differ in squared error by more than chance. It is applied to the full test period only, because the crises are too short.
+
+\paragraph{Periods} The 2022 shock runs from March 2022 to February 2023 (12 months), because gas tariffs react late. The 2026 shock runs from March to November 2026 (9 months). The remaining 177 test months are called ``other months''.
+
+\subsection{Choices specific to this paper, and methods not used}
+The three models are standard methods in statistics and machine learning, while the tests and the rise/fall split come from the literature. Several choices are specific to this paper: the time-ordered folds, the design of the forecasting test, the dates of the crisis periods, the match with the survey days, the treatment of taxes (\cref{sec:data}), and the checks without the crisis months.
+
+The research questions only call for \emph{supervised learning}: the outcome, the monthly change of the Swiss price, is observed, and the aim is to explain and predict it. \emph{Unsupervised techniques}, which look for hidden structure in data without a known outcome, are therefore not part of the main analysis. A preliminary \emph{principal component analysis (PCA)} was run only as a check on the seven heating oil order sizes: the first component explains 99.94\% of the variance of their monthly changes, so one size is enough. Within supervised learning, \emph{regression} is used rather than \emph{classification}, because the outcome is an amount in francs and not a category. \emph{Neural networks} are left out, because 318 monthly changes are too few to train them reliably.
+
+\section{Data set and cleaning}
+\label{sec:data}
+\subsection{Sources}
+\begin{itemize}
+\item \textbf{Swiss prices.} Monthly average consumer prices of the Federal Statistical Office (FSO, 2026) \cite{fso_prices}: heating oil for seven order sizes in CHF per 100 litres, gas for four household types in CHF per kWh, and petrol and diesel. The FSO price indices of heating oil and gas (FSO, 2026) \cite{fso_cpi} serve as a check.
+\item \textbf{Oil.} Daily price of Brent crude in dollars per barrel, from the U.S.\ Energy Information Administration (2026) \cite{eia_brent}.
+\item \textbf{Gas.} Monthly price of natural gas in Europe in dollars per million British thermal units (MMBtu), a unit of energy equal to 293.071 kWh, from the International Monetary Fund (IMF, 2026) \cite{imf_gas}. The series is under IMF copyright, so the repository holds the download code and not the data.
+\item \textbf{Exchange rate.} Daily francs per dollar, from the Federal Reserve Board (2026) \cite{fed_chf}.
+\item \textbf{Taxes.} Value added tax (VAT) rates from the Federal Office for Customs and Border Security (2023) \cite{bazg_vat}, and \COtwo{} levy rates from the same office (2022, 2026) \cite{bazg_levy,bazg_gas} and from the Federal Office for the Environment (2026) \cite{bafu_redis,bafu_stat}.
+\end{itemize}
+The model sample runs from May 2000, the first month with both heating prices, to November 2026, the last month published. This gives 319 prices and 318 changes per fuel.
+
+\subsection{Cleaning choices}
+\Cref{tab:counts} shows how many rows each step removes and \cref{tab:missing} explains every missing value. No value is filled in or trimmed.
+
+\begin{table}[tbhp]
+\caption{\textbf{Rows read, removed and used for each source.} ``Outside dates'' means before January 1993 or after November 2026. Rows of day 22 or later fall after the FSO survey. ``Blank'' counts the blank rows that remain after these two steps.}
+\label{tab:counts}
+\centering
+\papertable{counts}
+\end{table}
+
+\begin{table}[tbhp]
+\caption{\textbf{Missing values, their reason, and their treatment.} From January 1993 to November 2026, all days included.}
+\label{tab:missing}
+\centering
+\papertable{missing}
+\end{table}
+
+\paragraph{Choice of series} The analysis uses heating oil for 3,001 to 6,000 litres and gas type II (20,000 kWh a year). The choice hardly matters: the monthly changes of the different sizes and types have correlations of at least 0.997. Gas type I is dropped, because it was published for only 68 months.
+
+\paragraph{Matching the survey days} The FSO surveys heating oil twice a month, in the first and the third week (FSO, 2025, 2022) \cite{fso_profile,fso_method}. A price observed on 17 March cannot react to a move on 28 March. Brent and the exchange rate are therefore averaged over days 1 to 21, up to the end of the third week. The usual full-month average is a robustness check. Blank days are left out and not filled, since a filled day adds no information. The Brent file is patchy until 2006. The thinnest month in the model sample still has 5 daily prices.
+
+\paragraph{Units and currency} World prices are converted to the units of the Swiss prices, with 158.987 litres per barrel and 293.071 kWh per MMBtu, and to francs. Swiss sellers buy in foreign currency, and Ogbuabor et al.\ (2019) \cite{ogbuabor2019} show that ignoring the exchange rate can mislead.
+
+\paragraph{Taxes} A tax step is not a market shock, so taxes are removed. Because VAT is charged on top of the \COtwo{} levy, the price before taxes is
+\begin{equation}
+\label{eq:tax}
+P^{\mathrm{net}}_t = \frac{P^{\mathrm{paid}}_t}{1+\mathrm{VAT}_t} - \mathrm{levy}_t,
+\end{equation}
+where $P^{\mathrm{paid}}_t$ is the price paid by households in month $t$, $\mathrm{VAT}_t$ the tax rate and $\mathrm{levy}_t$ the \COtwo{} levy in the unit of the price. The levy rose in steps from 12 francs per tonne of \COtwo{} in 2008 to 120 in 2022, which is 31.80 francs per 100 litres of heating oil. The step of January 2022 shows why this matters. The price paid rose from 95.85 to 102.50 francs per 100 litres between December 2021 and January 2022. Without taxes it fell slightly, from 63.56 to 63.37. For gas, only the official energy content for 2026 was found. It gives 2.158 centimes per kWh at 120 francs per tonne, and this value is scaled for earlier years. The price with taxes, which does not need this step, is a robustness check. Motor fuels carry no \COtwo{} levy \cite{bafu_stat}, so only their VAT is removed.
+
+\paragraph{Months without change} Heating oil is unchanged in only 2 of 318 months, but gas in 165. The FSO collects gas prices irregularly \cite{fso_method}, and suppliers change their tariffs only from time to time. These zeros are kept because they are information: they show that a tariff did not react. The extreme months of 2022 and 2026 are also kept, because they are the stress tests.
+
+\subsection{A first look}
+\begin{figure}[tbhp]
+\centering
+\includegraphics[width=\textwidth]{eda_oil_brent}%
+\caption{\textbf{Swiss heating oil and Brent prices, 2000--2026.} Both in francs per 100 litres, heating oil before taxes. Grey: 2022 and 2026 shocks. The two lines move closely together, both up and down.}
+\label{fig:oil}
+\end{figure}
+\begin{figure}[tbhp]
+\centering
+\includegraphics[width=\textwidth]{eda_gas_ttf}%
+\caption{\textbf{Swiss household gas and European gas prices, 2000--2026.} Both in francs per kWh, household gas (type II) before taxes. Grey: 2022 and 2026 shocks. The Swiss tariff moves in steps and peaks only after the European price has fallen back.}
+\label{fig:gas}
+\end{figure}
+\Cref{fig:oil,fig:gas} already show the main contrast. Heating oil follows Brent month by month. The gas tariff moves in steps, stays well below the peak of 2022, and is still high in 2024, when the European price had fallen back.
+
+\section{Implementation}
+\label{sec:implementation}
+The code is public at \url{https://github.com/Ugo16-hub/swiss-energy-pass-through}. Each stage is one file: \texttt{01\_get\_data.py} downloads the data, \texttt{02\_clean.ipynb} cleans them, \texttt{03\_model.ipynb} fits and tests the models, and \texttt{04\_figures.ipynb} writes every figure and results table of this paper. Each notebook runs from top to bottom in a fresh kernel and passes files to the next one. Shared functions are in \texttt{helpers.py}, and \texttt{requirements.txt} lists the packages.
+
+The code uses Python 3.12 with pandas, statsmodels 0.15 for the regression and its tests, and scikit-learn 1.9 for boosting and the Gaussian process. The random seed is fixed at 2026. The notebooks contain checks, for example that rises and falls add up to the change and that the robustness code reproduces the baseline. On a laptop, stage 3 takes 1 to 3 minutes with up to 8 processor cores, and every other stage less than one minute. No graphics card is needed, because the models are small and run on a standard processor. All four stages were also run from a fresh copy of the repository, with identical result files.
+
+\section{Results}
+\label{sec:results}
+\subsection{Q1: speed and size of the pass-through}
+\Cref{tab:passthrough} and \cref{fig:passthrough} answer the first question.
+
+\begin{table}[tbhp]
+\caption{\textbf{Speed and size of the pass-through.} Francs passed on per franc of change in the world price, added up to the given month after the change. ``Gap'' is rises minus falls. ``Chosen'': lags picked by cross-validation. ``All'': 6 lags for oil, 12 for gas. Newey-West standard errors in brackets. The last three columns are p-values of Wald tests: rises and falls are equal, rises are fully passed on, falls are fully passed on.}
+\label{tab:passthrough}
+\centering
+\papertable{passthrough}
+\end{table}
+\begin{figure}[tbhp]
+\centering
+\includegraphics[width=\textwidth]{passthrough}%
+\caption{\textbf{Pass-through of world price rises and falls.} Regression with all lags; shaded areas are 95\% Newey-West bands. The dotted line at 1 is full pass-through. Heating oil reacts within the first month, and rises stay above falls. Gas reacts slowly and stays below 1.}
+\label{fig:passthrough}
+\end{figure}
+
+\paragraph{Heating oil: fast and full} When Brent rises by one franc, heating oil rises by 1.10 francs in the same month and by 1.41 francs after one month. For a fall, the numbers are 0.56 and 0.77. With all lags, falls reach 1.03 after three months. So the change is passed on completely, and quickly: the same month brings about three quarters of the total with the chosen lags, and between half and two thirds with all lags. The regression explains 58\% of the variance with the chosen lags and 61\% with all lags.
+
+The pass-through of rises is above 1. Refining margins, the gap between the price of crude and that of refined products, are a possible reason: they may widen when crude is scarce. The Price Supervisor (2023) \cite{pue2023} reports that the gross margin of the Swiss refinery about doubled in April 2022. This paper has no data on refining margins, so this is not tested. Arpa et al.\ (2006) \cite{arpa2006} also find countries above 100\%, and report the costs of refining as an explanation. They measure percent per percent, so their numbers are not directly comparable with those above. In percent, the estimate for rises is 0.73; it is lower than 1.41 because crude makes up only a part of the price.
+
+\paragraph{Gas: slow, partial and in steps} The main gas result is the version with all lags. After one month almost nothing has been passed on. After three months it is 0.18 francs for a rise and 0.13 for a fall, and after twelve months 0.42 and 0.25. Both are far below 1. The rise is close to the average of one half that Hernn\"as et al.\ (2023) \cite{hernnas2023} find for the EU, but it comes later: in their data, retail prices peaked one month after wholesale prices. The bumps of the gas lines in \cref{fig:passthrough} reflect tariffs that move in steps.
+
+The version chosen by cross-validation has only the current month. It gives 0.10 for rises and $-0.15$ for falls. The negative sign does not mean that a fall in the world price raises tariffs. In autumn 2022 the European price was already falling while Swiss tariffs were still catching up. The model cannot see this delay. It explains 32\% of the variance, against 54\% with all lags.
+
+\subsection{Q2: rockets and feathers}
+On the full sample, heating oil looks like a rocket and a feather: after one month, the gap between rises and falls is 0.65 francs ($p=0.002$ in \cref{tab:passthrough}). \Cref{tab:bootstrap,tab:robustness} show that this result is fragile.
+
+\begin{table}[tbhp]
+\caption{\textbf{Is the gap between rises and falls more than chance?} Newey-West (N-W) and block bootstrap compared, with and without the energy crisis that began in the second half of 2021. The gap is measured at the last lag of each model.}
+\label{tab:bootstrap}
+\centering
+\resizebox{\textwidth}{!}{\papertable{bootstrap}}
+\end{table}
+
+\begin{table}[tbhp]
+\caption{\textbf{Robustness of the pass-through regression.} One change at a time. Newey-West standard errors in brackets. The baseline uses the lags chosen by cross-validation (one month after the change for oil, same month for gas). The price indices are rescaled to francs and include taxes. Samples: 318 months, 297 without the shocks, 253 until June 2021.}
+\label{tab:robustness}
+\centering
+\papertable{robustness}
+\end{table}
+
+For heating oil, the gap shrinks to 0.19 ($p=0.118$) without the two shocks. With all lags the bootstrap no longer finds a gap ($p=0.226$), and with all lags and no shocks it is gone: 1.34 for rises and 1.36 for falls. The gap thus comes largely from the 21 crisis months, and from cutting the regression after one month, before falls have been fully passed on.
+
+For gas, Newey-West reports very small p-values, but the bootstrap does not confirm any of them ($p=0.590$ with all lags). Without the shocks, the version with all lags gives 0.58 and 0.53 ($p=0.559$). The short version still shows a gap without the shocks ($p=0.031$), but it gets little weight here: it ignores the delay of the tariffs, and the jumps of October 2021 and January 2022 are still in that sample.
+
+The results therefore show \emph{no robust evidence} of rockets and feathers. This does not prove that prices are symmetric: the standard errors are large, and monthly data can hide differences of a few days or weeks. The result fits the literature in \cref{sec:literature}. Ederington et al.\ (2018) \cite{ederington2018} report that asymmetry is found less often in monthly data, and Ogbuabor et al.\ (2019) \cite{ogbuabor2019} that it can vanish when the test is changed. It differs from Bacon (1991) \cite{bacon1991} and from Borenstein, Cameron and Gilbert (1997) \cite{borenstein1997}, who studied petrol with data of a higher frequency.
+
+As a short comparison, the last rows of \cref{tab:robustness} show motor fuels. Petrol shows no gap ($p=0.337$). Diesel, a product close to heating oil, shows a similar gap on the full sample. The test was not repeated for diesel without the crises.
+
+\Needspace{5\baselineskip}
+\subsection{Q3: forecasting next month's price}
+\paragraph{No model significantly beats ``no change''} \Cref{tab:forecasts} shows ratios close to 1 for heating oil and mostly above 1 for gas. All p-values against no change are at least 0.296. This extends to Swiss consumer prices what Alquist, Kilian and Vigfusson (2011) \cite{alquist2011} find for the oil price itself.
+
+\begin{table}[tbhp]
+\caption{\textbf{Forecast errors, June 2010 to November 2026.} RMSE of ``no change'' in CHF per 100 litres (oil) and centimes per kWh (gas). The last three columns divide the RMSE of each model by it: below 1 is better than no change. In brackets: p-values of the Diebold-Mariano test, full period only.}
+\label{tab:forecasts}
+\centering
+\papertable{forecasts}
+\end{table}
+
+\begin{figure}[tbhp]
+\centering
+\includegraphics[width=\textwidth]{forecasts_crises}%
+\caption{\textbf{Actual and predicted monthly price changes in the two crises.} Grey: crisis months. The ``no change'' forecast is the line at zero. For heating oil, the forecasts are small next to the actual jumps. For gas in 2022, the regression and the Gaussian process overshoot.}
+\label{fig:forecasts}
+\end{figure}
+
+For heating oil, a likely reason is the speed found in Q1. At least about half of the reaction happens in the same month, and most of it within one month. Little is left to predict, and the next move of Brent is unknown. This is an interpretation, not a test. \Cref{fig:forecasts} shows it: in both crises the forecasts move by a few francs, while the price jumps by up to 27 francs in a month.
+
+For gas, there is a delay that could be used, but its length varies. In the 2022 shock, the regression expects tariffs to react the month after each jump of the European price. They react later or less, and its RMSE is 1.507 times that of no change. In other months its ratio is 0.883, but its MAE is 1.229 times that of no change: it helps in a few large jumps and adds small errors in the many months without change. The two largest of these jumps, 0.74 centimes in October 2021 and 1.91 centimes in January 2022, came before the invasion and so fall in ``other months''. This is a limit of fixed crisis dates, which were not moved after seeing the results.
+
+\paragraph{What boosting captured}
+\begin{figure}[tbhp]
+\centering
+\includegraphics[width=0.95\textwidth]{partial_dependence_gas}%
+\caption{\textbf{What gradient boosting learned about gas.} Predicted change of the Swiss tariff for different rises (left) and falls (right) of the European price one month before, averaged over the other input. The model predicts almost no change until the European price moves by more than about 1 centime (rises) or 2 centimes (falls).}
+\label{fig:pdp}
+\end{figure}
+Boosting has a lower error than the regression only for gas: its RMSE is 1.008 times that of no change, against 1.213. The difference is not significant ($p=0.307$). \Cref{fig:pdp} shows what it learned: a threshold. Small moves of the world price predict no change, as tariffs are often not adjusted. Rises above about 1 centime predict an increase of 0.2 to 0.3 centimes. Large falls also predict an increase, which makes no economic sense. It is the memory of autumn 2022, when European prices fell and tariffs still rose. The figure therefore describes a few extreme months rather than a stable rule. Trees cannot predict beyond the values they were trained on, but this does not explain the errors of boosting: in the 2026 month with an oil change beyond that range, it does as badly as the regression (RMSE of 26.3 and 26.2 francs).
+
+\paragraph{Reliability of the 95\% intervals}
+\begin{table}[tbhp]
+\caption{\textbf{Reliability of the 95\% intervals.} How often the 95\% interval of the Gaussian process contains the actual change. Width and standard deviation of the actual changes in CHF per 100 litres (oil) and centimes per kWh (gas).}
+\label{tab:coverage}
+\centering
+\papertable{coverage}
+\end{table}
+\begin{figure}[tbhp]
+\centering
+\includegraphics[width=\textwidth]{gp_intervals}%
+\caption{\textbf{95\% intervals of the Gaussian process and actual monthly changes.} Orange dots: months outside the interval. Grey: 2022 and 2026 shocks. For heating oil, 12 of the 21 misses fall in the crises; for gas, 6 of 17.}
+\label{fig:gp}
+\end{figure}
+\Cref{tab:coverage} and \cref{fig:gp} compare the intervals with what happened. In other months they contain 94.9\% of the changes for oil and 93.8\% for gas, very close to 95\%. In the crises they are too narrow. For oil they contain 6 of 12 months in 2022 and 3 of 9 in 2026. Oil changes were more than twice as spread out in 2022 as in other months, but the interval barely widened, because the model assumes the same noise in every month. For gas, coverage is also 6 of 12 in 2022. In 2026 it is 9 of 9: after 2022 the intervals were wider (1.0 centimes against 0.6 in other months), and Swiss tariffs hardly moved.
+
+\subsection{Robustness and limits}
+\Cref{tab:robustness} repeats the regression with one change at a time. The order size, the taxes and the averaging window hardly change the picture: rises stay between 1.25 and 1.51 for oil and between 0.10 and 0.11 for gas. In logarithms, which measure percent per percent, the gap for oil is not significant ($p=0.226$).
+
+The results have four main limits.
+\begin{itemize}
+\item \textbf{Average prices.} The FSO warns that its average prices are a by-product of the consumer price index: the offers behind them can change from month to month, so comparing two months is not a pure price change (FSO, 2026) \cite{fso_prices}. They are used because only they are in francs. As a check, the regression was repeated with the official price indices, which are made for comparison over time. The results are almost the same, and the monthly changes of prices and indices, in logarithms, have a correlation of 1.000 for oil and 0.986 for gas.
+\item \textbf{No data on margins.} Refining margins, supply contracts and stocks are not observed. The results say how much is passed on, but not why.
+\item \textbf{Few crisis months.} There are only 21. Results by crisis are descriptions, not proofs.
+\item \textbf{Monthly data.} Reactions within a month are invisible, and one world price stands for all purchases of a supplier.
+\end{itemize}
+
+\section{Conclusion}
+\label{sec:conclusion}
+World oil prices reach Swiss heating oil prices fast and fully. World gas prices reach Swiss gas tariffs slowly, partially and in steps: 0.42 francs per franc of a rise and 0.25 of a fall after twelve months.
+
+There is no robust evidence of rockets and feathers. The full sample suggests that heating oil rises faster than it falls, but the gap depends on the crisis months and on the number of lags. A study of the full sample alone would have reached the opposite conclusion. Prices may still be asymmetric in ways that these data cannot show.
+
+No model predicts next month's price significantly better than ``no change'', neither the regression, nor gradient boosting, nor the Gaussian process. The intervals of the Gaussian process are honest in normal months and too narrow in a crisis, which is when a household would need them most.
+
+Three extensions would help: weekly prices, to see reactions within a month; data on refining margins and gas supply contracts, to explain the size of pass-through; and a model whose noise can change over time, to widen the intervals in a crisis.
+
+\appendix
+\setlength{\intextsep}{8pt}
+\section{Declaration of tools}
+\label{sec:tools}
+\paragraph{Generative AI} One generative tool was used, Claude (Anthropic), in two forms: the Claude chat app, from November to 27 December 2026, and Claude Code, on 26 and 27 December 2026. \Cref{tab:ai} says what for. The author approved the scope and the choices. Each code file written with Claude says so in a comment, and the full log is in \texttt{ai\_use.md}.
+
+\begin{table}[tbhp]
+\caption{\textbf{Use of Claude (Anthropic).}}
+\label{tab:ai}
+\centering
+{\footnotesize
+\begin{tabular}{>{\raggedright\arraybackslash}p{0.25\textwidth}>{\raggedright\arraybackslash}p{0.68\textwidth}}
+\toprule
+File or section & What it was asked to do \\
+\midrule
+\multicolumn{2}{l}{\emph{Claude chat app, November to 27 December 2026}} \\
+Topic and proposal & Help to choose the topic, draft the proposal \\
+Methods and outline & Plan the methods and the outline of the paper \\
+Literature & Search and check the literature \\
+Results & Check results, help to word the findings \\
+Text of this paper & Review and rewrite parts of the text \\
+\midrule
+\multicolumn{2}{l}{\emph{Claude Code, 26 and 27 December 2026}} \\
+Repository, \texttt{README.md}, \texttt{01\_get\_data.py} & Set up the structure, write the download script, name the files, list the licences \\
+\texttt{swiss\_tax\_rates.csv} & Find the official VAT and \COtwo{} levy pages and enter the rates \\
+\texttt{02\_clean.ipynb}, \texttt{helpers.py} & Propose cleaning choices with alternatives, then write and run the approved version with checks and plots \\
+\texttt{03\_model.ipynb} & Propose the models and the test, write and run the approved version, add the block bootstrap \\
+\texttt{04\_figures.ipynb} & Write the figures and tables \\
+This paper & Search and read the literature, draft the text and the reference list, check the numbers, apply the author's corrections, typeset \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\paragraph{Reused course code} The cross-validation loop in \texttt{03\_model.ipynb} is adapted from lecture 4 (\texttt{demo/k-fold\_cross\_validation.py}), with time-ordered folds. The use of \texttt{GaussianProcessRegressor} follows the example of lecture 10 (slides 44 to 47). No other code was reused.
+
+\bibliographystyle{siamplain}
+\bibliography{references}
+\end{document}

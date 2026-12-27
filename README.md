@@ -16,11 +16,15 @@ How fast and how fully do world oil and gas price shocks reach Swiss consumer pr
 | 1 | `code/01_get_data.py` | raw files in `data/raw/` |
 | 2 | `code/02_clean.ipynb` | monthly panel, features and row counts in `data/processed/`, data plots in `figures/` |
 | 3 | `code/03_model.ipynb` | regression, forecasts, intervals and robustness results in `data/processed/` |
-| 4 | `code/04_figures.ipynb` | figures (PDF) and tables (LaTeX) of the paper in `figures/` |
+| 4 | `code/04_figures.ipynb` | figures (PDF) and tables (LaTeX) in `figures/`, copies of those used in the paper in `paper/figures/` |
 
 `code/helpers.py` holds the functions used by more than one notebook. Each notebook runs from top to bottom in a fresh kernel, from the `code/` folder.
 
 Running time, measured on a Windows laptop with 22 logical cores: step 1 under 1 minute, step 2 about 15 seconds, step 3 between 1 and 3 minutes depending on the load of the machine, step 4 about 15 seconds. Step 3 uses up to 8 cores and takes longer with fewer. Time in the Nuvolos workspace: to be measured. No GPU or other special resource is needed.
+
+## Paper
+
+The paper is `paper.pdf`. Its source is in `paper/` (SIAM article style): compile `main.tex` with pdflatex and bibtex, or upload the folder to Overleaf.
 
 ## Data sources
 
